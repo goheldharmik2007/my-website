@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mor N Rich — Artisan Ice Cream Cafe</title>
+
+  <!-- Google Fonts: Fredoka (Playful Display) & Nunito (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Brand Palette & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#FFF0F3',
+            pastel: '#FFE4EA',
+            strawberry: '#FF6B8B',
+            berry: '#C92A49',
+            cocoa: '#3D1C26',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            'pink-soft': '0 16px 38px -12px rgba(201, 42, 73, 0.16)',
+            'pink-glow': '0 22px 48px -12px rgba(255, 107, 139, 0.38)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Visual Enhancements & Animations -->
+  <style>
+    body {
+      background-color: #FFF0F3;
+      color: #3D1C26;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Arched photo frames inspired by the presentation */
+    .arch-frame {
+      border-radius: 9999px 9999px 28px 28px;
+    }
+
+    /* Floating animations for playful blobs and sprinkles */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(-5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 6.8s ease-in-out infinite 1.2s;
+    }
+
+    /* Hero slide transition */
+    .hero-slide {
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hide scrollbar on horizontal portfolio track */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom page scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF0F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF6B8B;
+      border-radius: 999px;
+      border: 2px solid #FFF0F3;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C92A49;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-strawberry selection:text-white">
+
+  <!-- ==================== 1. STICKY DESKTOP NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-blush/90 backdrop-blur-md border-b border-strawberry/15 transition-shadow duration-300">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex items-center justify-between h-20 lg:h-22">
+        <!-- Left: Playful Mor N Rich Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+          <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-strawberry to-berry flex items-center justify-center shadow-md group-hover:scale-105 group-hover:rotate-6 transition-transform duration-300">
+            <!-- Inline SVG Ice Cream Cone Icon -->
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11a5 5 0 0 1 10 0c0 1.2-.5 2-1.5 2h-7c-1 0-1.5-.8-1.5-2Z" fill="currentColor" fill-opacity="0.28"/>
+              <path d="M8.5 13 12 22l3.5-9"/>
+              <path d="M12 6a3 3 0 0 0-3-3"/>
+              <circle cx="15" cy="8.5" r="0.8" fill="currentColor"/>
+            </svg>
+          </span>
+          <div class="leading-none">
+            <span class="font-display font-bold text-2xl sm:text-[26px] tracking-wide text-berry block">Mor N Rich</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-cocoa/60">Artisan Ice Cream</span>
+          </div>
+        </a>
+
+        <!-- Center: Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-9 font-bold text-[15px] text-cocoa/85">
+          <a href="#new-menu" class="hover:text-berry transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-berry hover:after:w-full after:transition-all">New Menu</a>
+          <a href="#delivery-menu" class="hover:text-berry transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-berry hover:after:w-full after:transition-all">Delivery</a>
+          <a href="#portfolio" class="hover:text-berry transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-berry hover:after:w-full after:transition-all">Portfolio</a>
+          <a href="#team" class="hover:text-berry transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-berry hover:after:w-full after:transition-all">Team</a>
+          <a href="#contact" class="hover:text-berry transition-colors py-2 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-berry hover:after:w-full after:transition-all">Contact</a>
+        </nav>
+
+        <!-- Right: Delivery Cart Button & Mobile Menu Trigger -->
+        <div class="flex items-center gap-3">
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Open Mor N Rich delivery cart"
+            class="relative inline-flex items-center gap-2.5 bg-berry hover:bg-berry/90 text-white font-display font-semibold text-sm sm:text-base px-5 py-2.5 rounded-full shadow-pink-soft hover:shadow-pink-glow transition-all active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Delivery Cart</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[24px] h-[24px] px-1.5 text-xs font-extrabold bg-white text-berry rounded-full transition-transform">0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden p-2.5 rounded-xl bg-pastel text-berry hover:bg-strawberry/20 transition-colors"
+          >
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-strawberry/15 px-5 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#new-menu" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-cocoa hover:bg-pastel hover:text-berry transition-colors">New Menu</a>
+      <a href="#delivery-menu" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-cocoa hover:bg-pastel hover:text-berry transition-colors">Delivery</a>
+      <a href="#portfolio" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-cocoa hover:bg-pastel hover:text-berry transition-colors">Portfolio</a>
+      <a href="#team" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-cocoa hover:bg-pastel hover:text-berry transition-colors">Team</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl font-bold text-cocoa hover:bg-pastel hover:text-berry transition-colors">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. WIDESCREEN INTERACTIVE HERO SLIDER ==================== -->
+    <section
+      id="hero"
+      class="relative pt-8 pb-16 lg:pt-12 lg:pb-24 overflow-hidden"
+      aria-label="Mor N Rich Featured Ice Cream Slider"
+    >
+      <!-- Decorative floating pastel blobs & sprinkles -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-[460px] h-[460px] bg-strawberry/20 rounded-full blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-[380px] h-[380px] bg-pastel rounded-full blur-2xl"></div>
+      <span class="pointer-events-none hidden lg:block absolute top-14 left-12 w-4 h-8 rounded-full bg-strawberry/50 rotate-45 animate-float"></span>
+      <span class="pointer-events-none hidden lg:block absolute top-32 right-20 w-5 h-5 rounded-full bg-berry/25 animate-float-delayed"></span>
+      <span class="pointer-events-none hidden lg:block absolute bottom-24 left-1/2 w-3.5 h-7 rounded-full bg-strawberry/40 -rotate-12 animate-float"></span>
+
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 relative">
+        <!-- Main Widescreen Slider Stage -->
+        <div
+          id="hero-slider-stage"
+          class="relative bg-white/80 backdrop-blur-sm rounded-[2.5rem] border border-strawberry/20 shadow-pink-soft p-6 sm:p-10 lg:p-14 overflow-hidden"
+        >
+          <!-- Top Bar inside Slider: Slide Number Indicator & Autoplay Status -->
+          <div class="flex items-center justify-between mb-6 lg:mb-8">
+            <div class="inline-flex items-center gap-2.5 bg-pastel px-4 py-1.5 rounded-full border border-strawberry/20">
+              <span class="w-2.5 h-2.5 rounded-full bg-strawberry animate-pulse"></span>
+              <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-berry">Mor N Rich • Signature Showcase</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="hero-pause-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-cocoa/55 bg-blush px-3 py-1 rounded-full">
+                Auto-play active
+              </span>
+              <div class="font-display font-bold text-lg sm:text-xl text-berry tracking-wider bg-blush px-4 py-1 rounded-full border border-strawberry/20">
+                <span id="hero-slide-current">01</span>
+                <span class="text-cocoa/35 mx-1">/</span>
+                <span class="text-cocoa/55">04</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Slide Container -->
+          <div id="hero-slides-wrapper" class="relative min-h-[540px] lg:min-h-[480px] flex items-center">
+            <!-- Rendered by JavaScript -->
+          </div>
+
+          <!-- Slider Controls Row: Prev/Next Arrows + Pill Pagination + Progress Bar -->
+          <div class="mt-8 lg:mt-10 pt-6 border-t border-strawberry/15 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <!-- Clickable Pagination Pill Indicators -->
+            <div id="hero-dots" class="flex items-center gap-2.5" role="tablist" aria-label="Choose a hero slide">
+              <!-- Rendered by JavaScript -->
+            </div>
+
+            <!-- Autoplay Progress Bar -->
+            <div class="w-full sm:w-56 h-2 bg-pastel rounded-full overflow-hidden order-3 sm:order-2">
+              <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-strawberry to-berry rounded-full w-0"></div>
+            </div>
+
+            <!-- Circular Prev / Next Navigation Arrows -->
+            <div class="flex items-center gap-3 order-2 sm:order-3">
+              <button
+                id="hero-prev-btn"
+                type="button"
+                aria-label="Previous slide"
+                class="w-12 h-12 rounded-full bg-pastel hover:bg-berry text-berry hover:text-white flex items-center justify-center shadow-sm hover:shadow-pink-soft transition-all active:scale-95"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                id="hero-next-btn"
+                type="button"
+                aria-label="Next slide"
+                class="w-12 h-12 rounded-full bg-berry hover:bg-berry/90 text-white flex items-center justify-center shadow-pink-soft hover:shadow-pink-glow transition-all active:scale-95"
+              >
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. WELCOME TO MOR N RICH CAFE ==================== -->
+    <section id="welcome" class="py-20 lg:py-24 bg-white/80 border-y border-strawberry/15">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+          <!-- Left: Arched Photo Showcase + Floating Badge -->
+          <div class="lg:col-span-5 relative flex justify-center">
+            <div class="relative w-full max-w-md">
+              <div class="absolute -inset-4 bg-pastel rounded-[46%_54%_52%_48%/50%_46%_54%_50%] -rotate-2"></div>
+              <div class="relative aspect-[4/4.6] arch-frame overflow-hidden border-[10px] border-white shadow-pink-soft bg-pastel">
+                <img
+                  src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=900&q=85"
+                  alt="Mor N Rich artisan waffle cones freshly prepared"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  onerror="handleImageError(this, '🍦', 'Mor N Rich Cafe')"
+                />
+              </div>
+
+              <!-- Floating "Freshly Churned Daily" Badge -->
+              <div class="animate-float absolute -bottom-4 -right-3 sm:right-2 bg-white px-5 py-3.5 rounded-2xl shadow-pink-glow border border-strawberry/20 flex items-center gap-3">
+                <span class="w-11 h-11 rounded-xl bg-pastel text-2xl flex items-center justify-center">🥛</span>
+                <div>
+                  <p class="font-display font-bold text-base text-berry leading-tight">Freshly Churned Daily</p>
+                  <p class="text-xs font-bold text-cocoa/65">Small-Batch Creamery</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Welcome To Mor N Rich Cafe Story & Highlights -->
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-pastel text-berry font-display font-semibold text-sm tracking-wide">
+              Our Sweet Pink Parlor
+            </span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl text-cocoa leading-tight">
+              Welcome To <span class="text-berry">Mor N Rich</span> Cafe
+            </h2>
+            <p class="text-base sm:text-lg text-cocoa/80 leading-relaxed">
+              At <strong>Mor N Rich</strong>, every scoop begins at sunrise with farm-fresh pasture cream, whole Madagascar vanilla pods, and ripe orchard berries. Our blush-pink parlor is designed to be your joyful neighborhood escape—where the scent of warm, hand-rolled waffle cones greets you at the door.
+            </p>
+            <p class="text-base text-cocoa/75 leading-relaxed">
+              From velvety Sicilian pistachio gelato to towering chocolate-drizzled mocha shakes, our chefs balance playful creativity with uncompromising dairy quality. Pull up a pastel booth, share a tasting flight with friends, or order chilled delivery right to your doorstep.
+            </p>
+
+            <!-- Key Cafe Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+              <div class="bg-blush rounded-2xl p-4 border border-strawberry/20">
+                <p class="font-display font-bold text-2xl text-berry">28+</p>
+                <p class="text-xs font-extrabold uppercase tracking-wide text-cocoa/70 mt-0.5">Rotating Flavors</p>
+              </div>
+              <div class="bg-blush rounded-2xl p-4 border border-strawberry/20">
+                <p class="font-display font-bold text-2xl text-berry">100%</p>
+                <p class="text-xs font-extrabold uppercase tracking-wide text-cocoa/70 mt-0.5">Pure Local Dairy</p>
+              </div>
+              <div class="bg-blush rounded-2xl p-4 border border-strawberry/20">
+                <p class="font-display font-bold text-2xl text-berry">25 Min</p>
+                <p class="text-xs font-extrabold uppercase tracking-wide text-cocoa/70 mt-0.5">Chilled Delivery</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GET OUR ICE CREAM (INTERACTIVE MENU SWITCHER) ==================== -->
+    <section id="delivery-menu" class="py-20 lg:py-24">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-pastel text-berry font-display font-semibold text-sm">
+            Mor N Rich Delivery &amp; Parlor Menu
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl text-cocoa">
+            Get Our <span class="text-berry">Ice Cream</span>
+          </h2>
+          <p class="text-cocoa/75 text-base sm:text-lg">
+            Switch between our three handcrafted collections and add your favorite treats directly to your delivery cart.
+          </p>
+        </div>
+
+        <!-- Interactive 3-Tab Menu Switcher -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12 reveal">
+          <button
+            type="button"
+            data-menu="menu-one"
+            onclick="selectMenuCategory('menu-one')"
+            class="menu-tab-btn text-left p-6 rounded-3xl border-2 transition-all duration-300 bg-berry text-white border-berry shadow-pink-glow"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">🍦</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20">Classic Cones</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl">Menu One</h3>
+            <p class="text-sm opacity-90 mt-1">Hand-dipped scoops &amp; warm waffle cones</p>
+          </button>
+
+          <button
+            type="button"
+            data-menu="menu-two"
+            onclick="selectMenuCategory('menu-two')"
+            class="menu-tab-btn text-left p-6 rounded-3xl border-2 transition-all duration-300 bg-white text-cocoa border-strawberry/20 hover:border-strawberry hover:bg-pastel/60 shadow-sm"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">🥤</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-pastel text-berry">Signature Shakes</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl">Menu Two</h3>
+            <p class="text-sm opacity-75 mt-1">Thick spun gelato shakes &amp; whipped frappes</p>
+          </button>
+
+          <button
+            type="button"
+            data-menu="menu-three"
+            onclick="selectMenuCategory('menu-three')"
+            class="menu-tab-btn text-left p-6 rounded-3xl border-2 transition-all duration-300 bg-white text-cocoa border-strawberry/20 hover:border-strawberry hover:bg-pastel/60 shadow-sm"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-3xl">🍨</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-pastel text-berry">Sundaes &amp; Bowls</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl">Menu Three</h3>
+            <p class="text-sm opacity-75 mt-1">Artisan sundaes, berry bowls &amp; party scoops</p>
+          </button>
+        </div>
+
+        <!-- 3-Column Desktop Product Grid -->
+        <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+          <!-- Rendered via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. NEW ICE CREAM MENU (01 & 02 ARCHED FEATURE SECTION) ==================== -->
+    <section id="new-menu" class="py-20 lg:py-24 bg-pastel/75 border-y border-strawberry/15">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-4 reveal">
+          <div>
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white text-berry font-display font-semibold text-sm shadow-sm mb-3">
+              Fresh Seasonal Drops
+            </span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl text-cocoa">
+              New Ice Cream <span class="text-berry">Menu</span>
+            </h2>
+          </div>
+          <p class="text-cocoa/75 max-w-lg text-base">
+            Two brand-new Mor N Rich creations presented in our signature arched-frame spotlight. Handcrafted daily in limited runs!
+          </p>
+        </div>
+
+        <!-- Side-by-Side Desktop Arched Feature Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 reveal">
+          <!-- Feature 01: Pink Cherry Sprinkle Cone -->
+          <div class="bg-white rounded-[2.5rem] p-7 sm:p-9 shadow-pink-soft border border-strawberry/20 flex flex-col sm:flex-row gap-8 items-center group hover:-translate-y-1 transition-transform duration-300">
+            <div class="relative w-56 sm:w-52 shrink-0">
+              <div class="aspect-[4/5] arch-frame overflow-hidden border-[6px] border-pastel shadow-md bg-pastel">
+                <img
+                  src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=700&q=85"
+                  alt="01 Pink Cherry Sprinkle Cone"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="handleImageError(this, '🍒', 'Pink Cherry Sprinkle Cone')"
+                />
+              </div>
+              <span class="absolute -top-3 -left-3 w-14 h-14 rounded-2xl bg-berry text-white font-display font-bold text-2xl flex items-center justify-center shadow-lg">
+                01
+              </span>
+            </div>
+
+            <div class="flex-1 text-center sm:text-left space-y-3.5">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-berry bg-pastel px-3.5 py-1 rounded-full">New Arrival</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-cocoa leading-tight">Pink Cherry Sprinkle Cone</h3>
+              <p class="text-sm sm:text-base text-cocoa/75 leading-relaxed">
+                Velvety strawberry buttercream ice cream swirled high in a golden waffle cup, dusted with rainbow confetti sprinkles and crowned with a glossy maraschino cherry.
+              </p>
+              <div class="flex items-center justify-center sm:justify-between gap-4 pt-2">
+                <span class="font-display font-bold text-2xl text-berry">$6.80</span>
+                <button
+                  type="button"
+                  onclick="addToCart({ id: 'new-01', name: 'Pink Cherry Sprinkle Cone', price: 6.80, image: 'https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=400&q=80' })"
+                  class="bg-berry hover:bg-berry/90 text-white font-display font-semibold text-sm px-6 py-3 rounded-full shadow-md hover:shadow-pink-glow transition-all active:scale-95"
+                >
+                  + Add to Order
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature 02: Chocolate Whipped Frappe Shake -->
+          <div class="bg-white rounded-[2.5rem] p-7 sm:p-9 shadow-pink-soft border border-strawberry/20 flex flex-col sm:flex-row gap-8 items-center group hover:-translate-y-1 transition-transform duration-300">
+            <div class="relative w-56 sm:w-52 shrink-0">
+              <div class="aspect-[4/5] arch-frame overflow-hidden border-[6px] border-pastel shadow-md bg-pastel">
+                <img
+                  src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=85"
+                  alt="02 Chocolate Whipped Frappe Shake"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="handleImageError(this, '🥤', 'Chocolate Whipped Frappe Shake')"
+                />
+              </div>
+              <span class="absolute -top-3 -left-3 w-14 h-14 rounded-2xl bg-berry text-white font-display font-bold text-2xl flex items-center justify-center shadow-lg">
+                02
+              </span>
+            </div>
+
+            <div class="flex-1 text-center sm:text-left space-y-3.5">
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-berry bg-pastel px-3.5 py-1 rounded-full">Chef's Indulgence</span>
+              <h3 class="font-display font-bold text-2xl sm:text-3xl text-cocoa leading-tight">Chocolate Whipped Frappe Shake</h3>
+              <p class="text-sm sm:text-base text-cocoa/75 leading-relaxed">
+                Rich Belgian cocoa gelato blended with chilled espresso, poured into a fudge-swirled tall glass and topped with cloud-like whipped cream and dark chocolate drizzle.
+              </p>
+              <div class="flex items-center justify-center sm:justify-between gap-4 pt-2">
+                <span class="font-display font-bold text-2xl text-berry">$8.50</span>
+                <button
+                  type="button"
+                  onclick="addToCart({ id: 'new-02', name: 'Chocolate Whipped Frappe Shake', price: 8.50, image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80' })"
+                  class="bg-berry hover:bg-berry/90 text-white font-display font-semibold text-sm px-6 py-3 rounded-full shadow-md hover:shadow-pink-glow transition-all active:scale-95"
+                >
+                  + Add to Order
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT VISION & ABOUT MISSION ==================== -->
+    <section id="about" class="py-20 lg:py-24">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+          <!-- About Vision Card -->
+          <div class="bg-white rounded-[2.5rem] p-8 sm:p-11 shadow-pink-soft border border-strawberry/15 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-2 bg-pastel text-berry px-4 py-1.5 rounded-full font-display font-semibold text-sm mb-5">
+                ✨ Our Vision
+              </span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-cocoa mb-6">
+                About <span class="text-berry">Vision</span>
+              </h2>
+              <ul class="space-y-5">
+                <li class="flex items-start gap-4">
+                  <span class="w-9 h-9 rounded-full bg-pastel text-berry font-display font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <p class="text-cocoa/80 leading-relaxed">
+                    <strong class="text-cocoa">Joyful Handcrafted Flavors:</strong> To become the most beloved artisan ice cream destination, turning everyday moments into playful celebrations with Mor N Rich scoops.
+                  </p>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="w-9 h-9 rounded-full bg-pastel text-berry font-display font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <p class="text-cocoa/80 leading-relaxed">
+                    <strong class="text-cocoa">Pure Botanical &amp; Fruit Colors:</strong> Crafting vibrant pink, pistachio, and cocoa hues exclusively from real berries, roasted nuts, and single-origin chocolate—never artificial dyes.
+                  </p>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span class="w-9 h-9 rounded-full bg-pastel text-berry font-display font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <p class="text-cocoa/80 leading-relaxed">
+                    <strong class="text-cocoa">Sustainable Sweet Moments:</strong> Serving every scoop and chilled delivery box in eco-conscious, compostable packaging that cares for our community and planet.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- About Mission Card -->
+          <div class="bg-gradient-to-br from-berry via-berry to-strawberry text-white rounded-[2.5rem] p-8 sm:p-11 shadow-pink-glow flex flex-col justify-between relative overflow-hidden">
+            <div class="pointer-events-none absolute -bottom-20 -right-20 w-64 h-64 bg-white/10 rounded-full"></div>
+            <div class="relative z-10 space-y-5">
+              <span class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm text-white px-4 py-1.5 rounded-full font-display font-semibold text-sm">
+                💖 Our Mission
+              </span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl">
+                About Mission
+              </h2>
+              <p class="text-white/95 text-base sm:text-lg leading-relaxed">
+                At <strong>Mor N Rich</strong>, our mission is to partner directly with local family-run dairy farms and fruit growers to churn velvety, nutrient-rich ice cream that tastes unmistakably fresh in every spoonful.
+              </p>
+              <p class="text-white/90 text-base leading-relaxed">
+                We dedicate ourselves to warm hospitality, inventive seasonal recipes, and reliable chilled delivery—so whether you visit our parlor or order online, you experience richness, quality, and genuine care.
+              </p>
+              <div class="pt-4 flex flex-wrap gap-3">
+                <span class="px-4 py-2 rounded-full bg-white/15 text-sm font-bold">🥛 Farm-Fresh Dairy</span>
+                <span class="px-4 py-2 rounded-full bg-white/15 text-sm font-bold">🍓 Real Fruit Swirls</span>
+                <span class="px-4 py-2 rounded-full bg-white/15 text-sm font-bold">🤝 Community First</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. INTERACTIVE PORTFOLIO SLIDER + LIGHTBOX ==================== -->
+    <section id="portfolio" class="py-20 lg:py-24 bg-white/80 border-y border-strawberry/15">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <!-- Header with Desktop Slider Prev / Next Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-6 reveal">
+          <div class="space-y-2.5">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-pastel text-berry font-display font-semibold text-sm">
+              Mor N Rich Creations Gallery
+            </span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl text-cocoa">
+              Signature <span class="text-berry">Portfolio</span>
+            </h2>
+            <p class="text-cocoa/75 max-w-xl">
+              Slide through our favorite handcrafted creations. Click any card to view full tasting notes in the Lightbox and add it to your cart.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <button
+              id="portfolio-prev-btn"
+              type="button"
+              aria-label="Scroll portfolio left"
+              class="w-12 h-12 rounded-full bg-pastel hover:bg-berry text-berry hover:text-white flex items-center justify-center shadow-sm hover:shadow-pink-soft transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="portfolio-next-btn"
+              type="button"
+              aria-label="Scroll portfolio right"
+              class="w-12 h-12 rounded-full bg-berry hover:bg-berry/90 text-white flex items-center justify-center shadow-pink-soft hover:shadow-pink-glow transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Multi-Card Portfolio Slider Track -->
+        <div
+          id="portfolio-slider-track"
+          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar pb-4 reveal"
+        >
+          <!-- Rendered via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. MEET OUR TEAM ==================== -->
+    <section id="team" class="py-20 lg:py-24">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3 reveal">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-pastel text-berry font-display font-semibold text-sm">
+            The Artisans Behind Mor N Rich
+          </span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl text-cocoa">
+            Meet Our <span class="text-berry">Team</span>
+          </h2>
+          <p class="text-cocoa/75 text-base sm:text-lg">
+            Our dedicated gelato chefs, cone artisans, and flavor dreamers pour passion into every swirl.
+          </p>
+        </div>
+
+        <!-- 3-Column Desktop Portrait Grid with Rounded Deep Berry Crimson Name Pills -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 reveal">
+          <!-- Shawn Garcia -->
+          <div class="group relative flex flex-col items-center">
+            <div class="w-full aspect-[4/4.6] rounded-[2.25rem] overflow-hidden shadow-pink-soft border-4 border-white bg-pastel">
+              <img
+                src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=700&q=85"
+                alt="Shawn Garcia — Head Gelato Chef"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this, '👩‍🍳', 'Shawn Garcia')"
+              />
+            </div>
+            <div class="-mt-10 relative z-10 w-[86%] bg-berry text-white text-center py-4 px-5 rounded-full shadow-lg group-hover:-translate-y-1.5 transition-transform duration-300">
+              <h3 class="font-display font-bold text-xl sm:text-2xl tracking-wide">Shawn Garcia</h3>
+              <p class="text-xs sm:text-sm text-white/85 font-semibold mt-0.5">Head Gelato Chef</p>
+            </div>
+          </div>
+
+          <!-- Rufus Stewart -->
+          <div class="group relative flex flex-col items-center">
+            <div class="w-full aspect-[4/4.6] rounded-[2.25rem] overflow-hidden shadow-pink-soft border-4 border-white bg-pastel">
+              <img
+                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=700&q=85"
+                alt="Rufus Stewart — Pastry & Cone Artisan"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this, '👨‍🍳', 'Rufus Stewart')"
+              />
+            </div>
+            <div class="-mt-10 relative z-10 w-[86%] bg-berry text-white text-center py-4 px-5 rounded-full shadow-lg group-hover:-translate-y-1.5 transition-transform duration-300">
+              <h3 class="font-display font-bold text-xl sm:text-2xl tracking-wide">Rufus Stewart</h3>
+              <p class="text-xs sm:text-sm text-white/85 font-semibold mt-0.5">Pastry &amp; Cone Artisan</p>
+            </div>
+          </div>
+
+          <!-- Helene Paquet -->
+          <div class="group relative flex flex-col items-center">
+            <div class="w-full aspect-[4/4.6] rounded-[2.25rem] overflow-hidden shadow-pink-soft border-4 border-white bg-pastel">
+              <img
+                src="https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=700&q=85"
+                alt="Helene Paquet — Flavor Director"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this, '🧁', 'Helene Paquet')"
+              />
+            </div>
+            <div class="-mt-10 relative z-10 w-[86%] bg-berry text-white text-center py-4 px-5 rounded-full shadow-lg group-hover:-translate-y-1.5 transition-transform duration-300">
+              <h3 class="font-display font-bold text-xl sm:text-2xl tracking-wide">Helene Paquet</h3>
+              <p class="text-xs sm:text-sm text-white/85 font-semibold mt-0.5">Flavor Director</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. CONTACT SECTION ("GET CONTACT US BELOW") ==================== -->
+    <section id="contact" class="py-20 lg:py-24 bg-pastel/65 border-t border-strawberry/15">
+      <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start reveal">
+          <!-- Left: Mor N Rich Contact Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white text-berry font-display font-semibold text-sm shadow-sm">
+              Mor N Rich Parlor &amp; Catering
+            </span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl text-cocoa leading-tight">
+              Get Contact Us <span class="text-berry">Below</span>
+            </h2>
+            <p class="text-cocoa/75 text-base leading-relaxed">
+              Have a question about allergens, want to book the <strong>Mor N Rich</strong> ice cream cart for your wedding or office party, or need a custom pint delivery? Reach out anytime!
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-strawberry/15 hover:shadow-pink-soft transition-shadow">
+                <span class="w-12 h-12 rounded-xl bg-pastel text-berry flex items-center justify-center text-xl shrink-0">📞</span>
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-cocoa/55">Phone</p>
+                  <a href="tel:1234567890" class="font-display font-semibold text-lg text-cocoa hover:text-berry transition-colors">123-456-7890</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-strawberry/15 hover:shadow-pink-soft transition-shadow">
+                <span class="w-12 h-12 rounded-xl bg-pastel text-berry flex items-center justify-center text-xl shrink-0">🌐</span>
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-cocoa/55">Web</p>
+                  <a href="https://www.mornrich.com" target="_blank" rel="noopener noreferrer" class="font-display font-semibold text-lg text-cocoa hover:text-berry transition-colors">www.mornrich.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-strawberry/15 hover:shadow-pink-soft transition-shadow">
+                <span class="w-12 h-12 rounded-xl bg-pastel text-berry flex items-center justify-center text-xl shrink-0">📱</span>
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-cocoa/55">Social</p>
+                  <p class="font-display font-semibold text-lg text-berry">@mornrich</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm border border-strawberry/15 hover:shadow-pink-soft transition-shadow">
+                <span class="w-12 h-12 rounded-xl bg-pastel text-berry flex items-center justify-center text-xl shrink-0">📍</span>
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-cocoa/55">Address</p>
+                  <p class="font-display font-semibold text-base sm:text-lg text-cocoa">123 Anywhere St., Any City, ST 12345</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Inquiry & Catering Form -->
+          <div class="lg:col-span-7 bg-white rounded-[2.5rem] p-8 sm:p-11 shadow-pink-soft border border-strawberry/15">
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-cocoa mb-2">Send Mor N Rich an Inquiry</h3>
+            <p class="text-sm text-cocoa/70 mb-7">Open Daily 10:00 AM – 10:30 PM • Fast response for catering &amp; custom orders.</p>
+
+            <form id="contact-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-sm font-bold text-cocoa mb-1.5">Full Name</label>
+                  <input id="contact-name" type="text" required placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3.5 rounded-2xl bg-blush/80 border border-strawberry/25 focus:outline-none focus:ring-2 focus:ring-strawberry text-cocoa placeholder:text-cocoa/40" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-sm font-bold text-cocoa mb-1.5">Email Address</label>
+                  <input id="contact-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-blush/80 border border-strawberry/25 focus:outline-none focus:ring-2 focus:ring-strawberry text-cocoa placeholder:text-cocoa/40" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-topic" class="block text-sm font-bold text-cocoa mb-1.5">Inquiry Type</label>
+                  <select id="contact-topic" class="w-full px-4 py-3.5 rounded-2xl bg-blush/80 border border-strawberry/25 focus:outline-none focus:ring-2 focus:ring-strawberry text-cocoa">
+                    <option value="Event Catering">Ice Cream Cart &amp; Event Catering</option>
+                    <option value="Custom Party Box">Custom Party Pint Box</option>
+                    <option value="Delivery Help">Delivery Support</option>
+                    <option value="General Hello">General Question</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contact-guests" class="block text-sm font-bold text-cocoa mb-1.5">Estimated Guests (Optional)</label>
+                  <input id="contact-guests" type="number" min="1" placeholder="e.g., 40" class="w-full px-4 py-3.5 rounded-2xl bg-blush/80 border border-strawberry/25 focus:outline-none focus:ring-2 focus:ring-strawberry text-cocoa placeholder:text-cocoa/40" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-sm font-bold text-cocoa mb-1.5">Message</label>
+                <textarea id="contact-message" rows="4" required placeholder="Share your preferred Mor N Rich flavors, event date, or question..." class="w-full px-4 py-3.5 rounded-2xl bg-blush/80 border border-strawberry/25 focus:outline-none focus:ring-2 focus:ring-strawberry text-cocoa placeholder:text-cocoa/40 resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto bg-berry hover:bg-berry/90 text-white font-display font-semibold text-base px-9 py-4 rounded-full shadow-pink-soft hover:shadow-pink-glow transition-all active:scale-95">
+                Send Sweet Inquiry ✨
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. "THANK YOU" BANNER & MOR N RICH FOOTER ==================== -->
+  <footer class="relative bg-gradient-to-br from-strawberry via-[#F24B74] to-berry text-white pt-20 pb-12 overflow-hidden">
+    <!-- Decorative background blobs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 bg-white/10 rounded-full blur-2xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 bg-berry/40 rounded-full blur-3xl"></div>
+
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pb-14 border-b border-white/20">
+        <!-- Giant THANK YOU Typography & Club Signup -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm font-display font-semibold text-sm">
+            Mor N Rich • Sweetest Thanks
+          </span>
+          <h2 class="font-display font-bold text-6xl sm:text-7xl xl:text-[96px] tracking-tight leading-[0.95] drop-shadow-sm">
+            THANK YOU
+          </h2>
+          <p class="text-white/95 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+            Thanks for visiting <strong>Mor N Rich</strong>! Join our VIP Scoop Club for seasonal flavor previews, birthday cones, and exclusive weekend delivery perks.
+          </p>
+
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto lg:mx-0 pt-2">
+            <input
+              id="newsletter-email"
+              type="email"
+              required
+              placeholder="Enter your email for sweet perks..."
+              class="flex-1 px-5 py-3.5 rounded-full bg-white text-cocoa placeholder:text-cocoa/50 focus:outline-none focus:ring-2 focus:ring-white shadow-md"
+            />
+            <button type="submit" class="bg-cocoa hover:bg-cocoa/90 text-white font-display font-semibold px-7 py-3.5 rounded-full shadow-md transition-all active:scale-95">
+              Join Club
+            </button>
+          </form>
+        </div>
+
+        <!-- Floating Ice Cream Cone & Bowl Imagery -->
+        <div class="lg:col-span-5 flex justify-center items-center relative">
+          <div class="relative w-64 sm:w-80 aspect-square rounded-[3rem] overflow-hidden border-8 border-white/30 shadow-2xl bg-white/15 rotate-2 hover:rotate-0 transition-transform duration-500">
+            <img
+              src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=85"
+              alt="Mor N Rich signature pink ice cream bowl"
+              class="w-full h-full object-cover"
+              onerror="handleImageError(this, '🍨', 'Mor N Rich')"
+            />
+          </div>
+          <!-- Floating Mini Cone Card -->
+          <div class="animate-float hidden sm:block absolute -bottom-4 -left-2 w-28 h-28 rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-pastel -rotate-6">
+            <img
+              src="https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=300&q=80"
+              alt="Strawberry waffle cone"
+              class="w-full h-full object-cover"
+              onerror="handleImageError(this, '🍦', 'Cone')"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Clean Mor N Rich Footer Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/90">
+        <p class="font-display font-semibold tracking-wide">© 2026 Mor N Rich • Artisan Ice Cream Cafe. All rights reserved.</p>
+        <div class="flex flex-wrap items-center justify-center gap-6 font-bold">
+          <a href="#hero" class="hover:text-white transition-colors">Home</a>
+          <a href="#new-menu" class="hover:text-white transition-colors">New Menu</a>
+          <a href="#delivery-menu" class="hover:text-white transition-colors">Delivery</a>
+          <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+          <a href="#team" class="hover:text-white transition-colors">Team</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 11. INTERACTIVE DELIVERY CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-cocoa/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300" onclick="closeCart()"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cart Header -->
+    <div class="px-6 py-5 bg-blush border-b border-strawberry/20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-pastel flex items-center justify-center text-xl">🛵</span>
+        <div>
+          <h3 class="font-display font-bold text-xl text-berry leading-tight">Mor N Rich Cart</h3>
+          <p class="text-xs font-bold text-cocoa/60">Chilled Express Delivery</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeCart()" aria-label="Close delivery cart" class="p-2 rounded-full bg-white text-cocoa hover:text-berry shadow-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Delivery Threshold Progress Bar -->
+    <div class="px-6 py-3.5 bg-pastel/55 border-b border-strawberry/15">
+      <div class="flex items-center justify-between text-xs font-bold text-cocoa mb-2">
+        <span id="free-delivery-text">Add $25.00 more for FREE delivery!</span>
+        <span id="free-delivery-pct" class="text-berry">0%</span>
+      </div>
+      <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-strawberry/15">
+        <div id="free-delivery-bar" class="h-full bg-gradient-to-r from-strawberry to-berry rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Rendered via JavaScript -->
+    </div>
+
+    <!-- Cart Footer & Mock Order Submission -->
+    <div class="p-6 bg-blush/85 border-t border-strawberry/20 space-y-4">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-cocoa/80 font-semibold">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="flex justify-between text-cocoa/80 font-semibold">
+          <span>Chilled Delivery Fee</span>
+          <span id="cart-delivery-fee">$3.50</span>
+        </div>
+        <div class="flex justify-between text-lg font-display font-bold text-berry pt-2 border-t border-strawberry/20">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button
+        id="checkout-btn"
+        type="button"
+        onclick="placeMockOrder()"
+        class="w-full bg-berry hover:bg-berry/90 disabled:opacity-45 disabled:cursor-not-allowed text-white font-display font-semibold text-base py-4 rounded-full shadow-pink-glow transition-all active:scale-95"
+      >
+        Place Delivery Order 🍦
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== PORTFOLIO LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa/60 backdrop-blur-sm" onclick="closeLightbox()">
+    <div class="bg-white rounded-[2.25rem] max-w-lg w-full overflow-hidden shadow-2xl border-4 border-pastel" onclick="event.stopPropagation()">
+      <div class="relative aspect-[4/3] bg-pastel">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeLightbox()" aria-label="Close lightbox" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-cocoa hover:text-berry flex items-center justify-center shadow-md">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-7 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="lightbox-tag" class="inline-block text-xs font-extrabold uppercase tracking-wider text-berry bg-pastel px-3 py-1 rounded-full mb-2"></span>
+            <h3 id="lightbox-title" class="font-display font-bold text-2xl text-cocoa"></h3>
+          </div>
+          <span id="lightbox-price" class="font-display font-bold text-2xl text-berry shrink-0"></span>
+        </div>
+        <p id="lightbox-notes" class="text-sm sm:text-base text-cocoa/80 leading-relaxed"></p>
+        <div class="pt-2">
+          <button id="lightbox-order-btn" type="button" class="w-full bg-berry hover:bg-berry/90 text-white font-display font-semibold py-3.5 rounded-full shadow-pink-soft transition-all active:scale-95">
+            + Add to Cart 🍦
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    /* -------------------- 1. HERO SLIDER DATA (4 FEATURED SLIDES) -------------------- */
+    const heroSlides = [
+      {
+        id: 'hero-1',
+        badge: 'Strawberry Swirl Cones',
+        titleMain: 'MOR N RICH',
+        titleAccent: 'ICE CREAM',
+        subtitle:
+          'Velvety farm-fresh strawberry swirl cones handcrafted every morning with real orchard berries, crisp toasted waffle cones, and wholesome dairy nutrition.',
+        image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=950&q=85',
+        emoji: '🍦',
+        price: 5.90,
+        productName: 'Mor N Rich Strawberry Swirl Cone',
+        showNutrition: true,
+        floatingTop: { emoji: '🍓', title: '100% Real Berries', sub: 'Zero artificial dyes' },
+        floatingBottom: { emoji: '⭐', title: '4.9 / 5 Parlor Rating', sub: '3,200+ Happy Scoops' },
+      },
+      {
+        id: 'hero-2',
+        badge: 'Signature Thick Shake',
+        titleMain: 'CHOCO MOCHA',
+        titleAccent: 'WHIPPED SHAKE',
+        subtitle:
+          'Rich Belgian chocolate drizzle, chilled double-shot espresso notes, and a towering swirl of Madagascar vanilla whipped cream in every indulgent glass.',
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=950&q=85',
+        emoji: '🥤',
+        price: 8.50,
+        productName: 'Choco Mocha Whipped Shake',
+        showNutrition: false,
+        highlights: ['Belgian 70% Cocoa', 'Cold-Brew Espresso', 'Fresh Whipped Peak'],
+        floatingTop: { emoji: '🍫', title: 'Belgian Fudge Swirl', sub: 'Hand-drizzled glass' },
+        floatingBottom: { emoji: '☕', title: 'Barista Blended', sub: 'Rich mocha notes' },
+      },
+      {
+        id: 'hero-3',
+        badge: 'Gourmet Gelato Craft',
+        titleMain: 'ROYAL PISTACHIO',
+        titleAccent: 'CRUNCH',
+        subtitle:
+          'Creamy roasted Sicilian pistachio gelato slow-churned for a silky finish and generously rolled in toasted, emerald-green crushed pistachios.',
+        image: 'https://images.unsplash.com/photo-1629385701021-fcd568a743e8?auto=format&fit=crop&w=950&q=85',
+        emoji: '🍨',
+        price: 7.90,
+        productName: 'Royal Pistachio Crunch Cone',
+        showNutrition: false,
+        highlights: ['Sicilian Pistachios', 'Roasted Nut Crumble', 'Small-Batch Gelato'],
+        floatingTop: { emoji: '💚', title: '100% Roasted Nuts', sub: 'Pure pistachio paste' },
+        floatingBottom: { emoji: '🏆', title: "Chef's Gold Pick", sub: 'Most re-ordered flavor' },
+      },
+      {
+        id: 'hero-4',
+        badge: 'Playful Parlor Hit',
+        titleMain: 'BERRY SPRINKLE',
+        titleAccent: 'SUNDAE',
+        subtitle:
+          'Dreamy pink buttercream swirl stacked high with rainbow confetti sprinkles, warm raspberry coulis, and a classic glossy maraschino cherry on top.',
+        image: 'https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=950&q=85',
+        emoji: '🍒',
+        price: 7.40,
+        productName: 'Berry Sprinkle Sundae',
+        showNutrition: false,
+        highlights: ['Pink Buttercream Swirl', 'Rainbow Sprinkles', 'Maraschino Cherry'],
+        floatingTop: { emoji: '🎉', title: 'Party Favorite', sub: 'Insta-worthy swirl' },
+        floatingBottom: { emoji: '🍒', title: 'Cherry Crowned', sub: 'Sweet & playful bite' },
+      },
+    ];
+
+    /* -------------------- 2. MENU CATALOG DATA (3 TABS) -------------------- */
+    const menuCatalog = {
+      'menu-one': [
+        {
+          id: 'm1-1',
+          name: 'Strawberry Swirl Waffle Cone',
+          price: 5.90,
+          tag: 'Bestseller',
+          desc: 'Sun-ripened strawberry cream swirled into a freshly pressed vanilla waffle cone.',
+          image: 'https://images.unsplash.com/photo-1557142046-c704a3adf364?auto=format&fit=crop&w=650&q=80',
+        },
+        {
+          id: 'm1-2',
+          name: 'Madagascar Vanilla Bean Cone',
+          price: 5.20,
+          tag: 'Classic',
+          desc: 'Silky sweet cream speckled with real scraped Madagascar vanilla bean pods.',
+          image: 'https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=650&q=80',
+        },
+        {
+          id: 'm1-3',
+          name: 'Royal Pistachio Crunch Cone',
+          price: 7.90,
+          tag: 'Gourmet',
+          desc: 'Slow-roasted Sicilian pistachio gelato dipped in toasted crushed pistachio crumble.',
+          image: 'https://images.unsplash.com/photo-1629385701021-fcd568a743e8?auto=format&fit=crop&w=650&q=80',
+        },
+      ],
+      'menu-two': [
+        {
+          id: 'm2-1',
+          name: 'Choco Mocha Whipped Shake',
+          price: 8.50,
+          tag: 'Signature',
+          desc: 'Belgian chocolate gelato blended with cold-brew espresso and topped with whipped cream.',
+          image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=650&q=80',
+        },
+        {
+          id: 'm2-2',
+          name: 'Strawberry Shortcake Shake',
+          price: 8.10,
+          tag: 'Pink Favorite',
+          desc: 'Thick spun berry ice cream layered with buttery biscuit crumbs and fresh cream.',
+          image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=650&q=80',
+        },
+        {
+          id: 'm2-3',
+          name: 'Salted Caramel Pretzel Frappe',
+          price: 8.40,
+          tag: 'Sweet & Salty',
+          desc: 'Golden butter-caramel gelato spun thick with sea-salt caramel drizzle and crisp pretzels.',
+          image: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=650&q=80',
+        },
+      ],
+      'menu-three': [
+        {
+          id: 'm3-1',
+          name: 'Berry Sprinkle Sundae Bowl',
+          price: 7.40,
+          tag: 'Playful Hit',
+          desc: 'Pink buttercream scoops topped with rainbow sprinkles, berry drizzle, and a cherry.',
+          image: 'https://images.unsplash.com/photo-1576506295286-5cda18df43e7?auto=format&fit=crop&w=650&q=80',
+        },
+        {
+          id: 'm3-2',
+          name: 'Mor N Rich Triple Scoop Bowl',
+          price: 9.50,
+          tag: 'Shareable',
+          desc: 'Three generous scoops of strawberry, vanilla bean, and dark cocoa with pink sugar crystals.',
+          image: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=650&q=80',
+        },
+        {
+          id: 'm3-3',
+          name: 'Warm Belgian Waffle Sundae',
+          price: 10.20,
+          tag: 'Parlor Special',
+          desc: 'Crisp golden waffle crowned with double gelato scoops, hot fudge, and toasted almonds.',
+          image: 'https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=650&q=80',
+        },
+      ],
+    };
+
+    /* -------------------- 3. PORTFOLIO SLIDER DATA (6 CREATIONS) -------------------- */
+    const portfolioItems = [
+      {
+        id: 'port-1',
+        name: 'Vanilla-Choco Soft Serve Swirl',
+        price: 5.50,
+        tag: 'Soft Serve Classic',
+        notes: 'Tall, silky-smooth ribbons of sweet cream vanilla and Dutch cocoa soft serve spiraled high into a freshly toasted waffle cone.',
+        image: 'https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        id: 'port-2',
+        name: 'Wafer Roll Choco Cone',
+        price: 6.90,
+        tag: 'Chef Signature',
+        notes: 'Decadent cocoa soft serve tucked in a dark chocolate-dipped crumb cone, accented with a crisp rolled wafer stick and a juicy raspberry.',
+        image: 'https://images.unsplash.com/photo-1580915411954-282cb1b0d780?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        id: 'port-3',
+        name: 'Double Scoop Choco-Strawberry',
+        price: 6.50,
+        tag: 'Double Scoop',
+        notes: 'The ultimate Neapolitan-inspired pairing: bright orchard strawberry cream stacked beneath velvety 70% dark chocolate gelato.',
+        image: 'https://images.unsplash.com/photo-1516559828984-fb3b99548b21?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        id: 'port-4',
+        name: 'Crushed Pistachio Cone',
+        price: 7.90,
+        tag: 'Gourmet Craft',
+        notes: 'Slow-roasted Sicilian pistachio gelato generously rolled in toasted whole pistachios and vibrant emerald pistachio crumble.',
+        image: 'https://images.unsplash.com/photo-1629385701021-fcd568a743e8?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        id: 'port-5',
+        name: 'Signature Berry Bowl',
+        price: 8.80,
+        tag: 'Parlor Bowl',
+        notes: 'A chilled porcelain bowl overflowing with strawberry, vanilla, and cocoa scoops finished with sparkling pink sugar crystals.',
+        image: 'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=700&q=85',
+      },
+      {
+        id: 'port-6',
+        name: 'Golden Waffle Sundae',
+        price: 9.80,
+        tag: 'Loaded Treat',
+        notes: 'Crisp warm waffle quarters layered with velvety gelato scoops, berry compote, whipped cream, and dark fudge ribbons.',
+        image: 'https://images.unsplash.com/photo-1560008581-09826d1de69e?auto=format&fit=crop&w=700&q=85',
+      },
+    ];
+
+    /* -------------------- APPLICATION STATE -------------------- */
+    let currentHeroIndex = 0;
+    let heroAutoplayTimer = null;
+    let heroProgressTimer = null;
+    let heroPaused = false;
+    const HERO_DURATION = 5500;
+    let activeMenu = 'menu-one';
+    let cart = [];
+    const FREE_DELIVERY_THRESHOLD = 25;
+
+    /* -------------------- GRACEFUL IMAGE FALLBACK -------------------- */
+    function handleImageError(imgEl, emoji, label) {
+      try {
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        imgEl.style.display = 'none';
+        const fallback = document.createElement('div');
+        fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-pastel via-blush to-strawberry/30 text-berry p-6 text-center';
+        fallback.innerHTML = `<span class="text-5xl mb-2">${emoji}</span><span class="font-display font-bold text-base">${label}</span>`;
+        parent.appendChild(fallback);
+      } catch (err) {
+        console.error('Image fallback error:', err);
+      }
+    }
+
+    /* -------------------- HERO SLIDER ENGINE -------------------- */
+    function renderHeroSlide(index) {
+      const wrapper = document.getElementById('hero-slides-wrapper');
+      const slide = heroSlides[index];
+      if (!slide || !wrapper) return;
+
+      // Update slide number indicator (01 / 04)
+      document.getElementById('hero-slide-current').textContent = String(index + 1).padStart(2, '0');
+
+      // Build nutrition or highlight badges
+      const badgesHTML = slide.showNutrition
+        ? `
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto lg:mx-0">
+            <button type="button" onclick="showToast('⚡ 950 kJ of cheerful energy from pasture-raised cream & natural cane sugar!')" class="bg-blush hover:bg-pastel p-3.5 sm:p-4 rounded-2xl border border-strawberry/20 shadow-sm transition-all text-left">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-berry"></span>
+                <span class="font-display font-bold text-xl sm:text-2xl text-berry">950</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-cocoa/75">Energy</p>
+            </button>
+            <button type="button" onclick="showToast('🍓 Starting at 175+ calories per light, artisan-churned Mor N Rich scoop!')" class="bg-blush hover:bg-pastel p-3.5 sm:p-4 rounded-2xl border border-strawberry/20 shadow-sm transition-all text-left">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-strawberry"></span>
+                <span class="font-display font-bold text-xl sm:text-2xl text-berry">175+</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-cocoa/75">Calories</p>
+            </button>
+            <button type="button" onclick="showToast('🥛 24% daily Calcium from 100% locally sourced fresh farm milk!')" class="bg-blush hover:bg-pastel p-3.5 sm:p-4 rounded-2xl border border-strawberry/20 shadow-sm transition-all text-left">
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="w-2 h-2 rounded-full bg-berry"></span>
+                <span class="font-display font-bold text-xl sm:text-2xl text-berry">24%</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-cocoa/75">Calcium</p>
+            </button>
+          </div>
+        `
+        : `
+          <div class="flex flex-wrap justify-center lg:justify-start gap-2.5">
+            ${slide.highlights
+              .map(
+                (h) =>
+                  `<span class="inline-flex items-center gap-1.5 bg-pastel text-berry font-bold text-xs sm:text-sm px-4 py-2 rounded-full border border-strawberry/20">✦ ${h}</span>`
+              )
+              .join('')}
+          </div>
+        `;
+
+      // Render active slide content
+      wrapper.innerHTML = `
+        <div class="hero-slide w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center opacity-0 translate-y-2" id="active-hero-slide">
+          <!-- Left Text Column -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <span class="inline-block text-xs sm:text-sm font-extrabold uppercase tracking-widest text-strawberry">
+              ${slide.badge}
+            </span>
+
+            <h1 class="font-display font-bold text-5xl sm:text-6xl xl:text-[74px] leading-[0.96] tracking-tight text-berry">
+              ${slide.titleMain}<br />
+              <span class="text-cocoa">${slide.titleAccent}</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-cocoa/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+              ${slide.subtitle}
+            </p>
+
+            ${badgesHTML}
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a href="#delivery-menu" class="inline-flex items-center gap-2 bg-berry hover:bg-berry/90 text-white font-display font-semibold text-base sm:text-lg px-8 py-4 rounded-full shadow-pink-glow hover:-translate-y-0.5 transition-all">
+                Explore Menu
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+              <button
+                type="button"
+                onclick='addToCart(${JSON.stringify({ id: slide.id, name: slide.productName, price: slide.price, image: slide.image })}); openCart();'
+                class="inline-flex items-center gap-2 bg-pastel hover:bg-strawberry hover:text-white text-berry border-2 border-strawberry/30 font-display font-semibold text-base sm:text-lg px-7 py-3.5 rounded-full shadow-sm hover:-translate-y-0.5 transition-all"
+              >
+                Order Delivery • $${slide.price.toFixed(2)}
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Arched Photo Column -->
+          <div class="lg:col-span-6 relative flex justify-center">
+            <div class="relative w-full max-w-md lg:max-w-[430px]">
+              <!-- Decorative Pink Blob -->
+              <div class="absolute -inset-4 bg-gradient-to-tr from-strawberry/30 via-pastel to-berry/15 rounded-[45%_55%_60%_40%/50%_40%_60%_50%] rotate-3"></div>
+
+              <!-- Arched Image -->
+              <div class="relative aspect-[4/4.5] arch-frame overflow-hidden border-[10px] border-white shadow-pink-glow bg-pastel">
+                <img
+                  src="${slide.image}"
+                  alt="${slide.productName}"
+                  class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                  onerror="handleImageError(this, '${slide.emoji}', '${slide.productName}')"
+                />
+              </div>
+
+              <!-- Floating Top Badge -->
+              <div class="animate-float hidden sm:flex items-center gap-3 absolute -left-8 top-12 bg-white px-4 py-3 rounded-2xl shadow-pink-soft border border-strawberry/20">
+                <span class="w-10 h-10 rounded-xl bg-pastel flex items-center justify-center text-xl">${slide.floatingTop.emoji}</span>
+                <div>
+                  <p class="font-display font-bold text-sm text-cocoa leading-tight">${slide.floatingTop.title}</p>
+                  <p class="text-xs font-semibold text-cocoa/60">${slide.floatingTop.sub}</p>
+                </div>
+              </div>
+
+              <!-- Floating Bottom Badge -->
+              <div class="animate-float-delayed hidden sm:flex items-center gap-3 absolute -right-6 bottom-10 bg-white px-4 py-3 rounded-2xl shadow-pink-soft border border-strawberry/20">
+                <span class="w-10 h-10 rounded-xl bg-berry/10 flex items-center justify-center text-xl">${slide.floatingBottom.emoji}</span>
+                <div>
+                  <p class="font-display font-bold text-sm text-berry leading-tight">${slide.floatingBottom.title}</p>
+                  <p class="text-xs font-semibold text-cocoa/60">${slide.floatingBottom.sub}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Smooth fade-in
+      requestAnimationFrame(() => {
+        const activeEl = document.getElementById('active-hero-slide');
+        if (activeEl) {
+          activeEl.classList.remove('opacity-0', 'translate-y-2');
+        }
+      });
+
+      renderHeroDots();
+      resetHeroProgressBar();
+    }
+
+    function renderHeroDots() {
+      const dotsContainer = document.getElementById('hero-dots');
+      dotsContainer.innerHTML = heroSlides
+        .map((s, idx) => {
+          const isActive = idx === currentHeroIndex;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              aria-label="Go to slide ${idx + 1}: ${s.titleMain}"
+              onclick="goToHeroSlide(${idx})"
+              class="h-3 rounded-full transition-all duration-300 ${
+                isActive ? 'w-10 bg-berry shadow-sm' : 'w-3 bg-strawberry/35 hover:bg-strawberry'
+              }"
+            ></button>
+          `;
+        })
+        .join('');
+    }
+
+    function goToHeroSlide(index) {
+      currentHeroIndex = (index + heroSlides.length) % heroSlides.length;
+      renderHeroSlide(currentHeroIndex);
+      restartHeroAutoplay();
+    }
+
+    function nextHeroSlide() {
+      goToHeroSlide(currentHeroIndex + 1);
+    }
+
+    function prevHeroSlide() {
+      goToHeroSlide(currentHeroIndex - 1);
+    }
+
+    function resetHeroProgressBar() {
+      const bar = document.getElementById('hero-progress-bar');
+      if (!bar) return;
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      if (heroPaused) return;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          bar.style.transition = `width ${HERO_DURATION}ms linear`;
+          bar.style.width = '100%';
+        });
+      });
+    }
+
+    function startHeroAutoplay() {
+      stopHeroAutoplay();
+      if (heroPaused) return;
+      resetHeroProgressBar();
+      heroAutoplayTimer = setInterval(() => {
+        if (!heroPaused) {
+          currentHeroIndex = (currentHeroIndex + 1) % heroSlides.length;
+          renderHeroSlide(currentHeroIndex);
+        }
+      }, HERO_DURATION);
+    }
+
+    function stopHeroAutoplay() {
+      if (heroAutoplayTimer) {
+        clearInterval(heroAutoplayTimer);
+        heroAutoplayTimer = null;
+      }
+    }
+
+    function restartHeroAutoplay() {
+      if (!heroPaused) {
+        startHeroAutoplay();
+      }
+    }
+
+    /* -------------------- MENU SWITCHER (SECTION 4) -------------------- */
+    function selectMenuCategory(categoryKey) {
+      activeMenu = categoryKey;
+
+      document.querySelectorAll('.menu-tab-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-menu') === categoryKey;
+        if (isSelected) {
+          btn.classList.remove('bg-white', 'text-cocoa', 'border-strawberry/20', 'hover:border-strawberry', 'hover:bg-pastel/60', 'shadow-sm');
+          btn.classList.add('bg-berry', 'text-white', 'border-berry', 'shadow-pink-glow');
+        } else {
+          btn.classList.remove('bg-berry', 'text-white', 'border-berry', 'shadow-pink-glow');
+          btn.classList.add('bg-white', 'text-cocoa', 'border-strawberry/20', 'hover:border-strawberry', 'hover:bg-pastel/60', 'shadow-sm');
+        }
+      });
+
+      renderMenuItems();
+    }
+
+    function renderMenuItems() {
+      const grid = document.getElementById('menu-items-grid');
+      const items = menuCatalog[activeMenu] || [];
+
+      grid.innerHTML = items
+        .map(
+          (item) => `
+          <article class="bg-white rounded-[2.25rem] overflow-hidden shadow-pink-soft border border-strawberry/15 flex flex-col group hover:-translate-y-1.5 transition-all duration-300">
+            <div class="relative aspect-[4/3] overflow-hidden bg-pastel">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this, '🍦', '${item.name.replace(/'/g, '')}')"
+              />
+              <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-xs text-berry font-display font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-sm">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-2">
+                  <h3 class="font-display font-bold text-xl text-cocoa leading-snug">${item.name}</h3>
+                  <span class="font-display font-bold text-xl text-berry shrink-0">$${item.price.toFixed(2)}</span>
+                </div>
+                <p class="text-sm text-cocoa/75 leading-relaxed">${item.desc}</p>
+              </div>
+              <button
+                type="button"
+                onclick='addToCart(${JSON.stringify({ id: item.id, name: item.name, price: item.price, image: item.image })})'
+                class="w-full bg-pastel hover:bg-berry text-berry hover:text-white font-display font-semibold text-sm py-3.5 rounded-full transition-colors active:scale-95"
+              >
+                + Add to Cart
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    /* -------------------- PORTFOLIO SLIDER & LIGHTBOX (SECTION 7) -------------------- */
+    function renderPortfolioSlider() {
+      const track = document.getElementById('portfolio-slider-track');
+      track.innerHTML = portfolioItems
+        .map(
+          (item, idx) => `
+          <div
+            onclick="openLightbox(${idx})"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter') openLightbox(${idx})"
+            class="snap-start shrink-0 w-[280px] sm:w-[310px] lg:w-[300px] group cursor-pointer bg-blush rounded-[2.25rem] p-3.5 shadow-pink-soft border border-strawberry/20 hover:-translate-y-1.5 transition-all duration-300"
+          >
+            <div class="relative aspect-[3/3.8] rounded-[1.6rem] overflow-hidden bg-pastel">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="handleImageError(this, '🍨', '${item.name.replace(/'/g, '')}')"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-cocoa/80 via-cocoa/10 to-transparent opacity-85 group-hover:opacity-95 transition-opacity"></div>
+              <span class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-white/95 text-berry flex items-center justify-center shadow-md group-hover:scale-110 transition-transform" title="Inspect tasting notes">
+                🔍
+              </span>
+              <div class="absolute bottom-4 left-4 right-4 text-white">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-pastel">${item.tag}</span>
+                <h3 class="font-display font-bold text-lg leading-tight mt-0.5">${item.name}</h3>
+                <p class="font-display font-semibold text-sm text-white/95 mt-1">$${item.price.toFixed(2)}</p>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function openLightbox(index) {
+      const item = portfolioItems[index];
+      if (!item) return;
+
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      img.style.display = 'block';
+      img.src = item.image;
+      img.alt = item.name;
+
+      document.getElementById('lightbox-tag').textContent = item.tag;
+      document.getElementById('lightbox-title').textContent = item.name;
+      document.getElementById('lightbox-price').textContent = `$${item.price.toFixed(2)}`;
+      document.getElementById('lightbox-notes').textContent = item.notes;
+
+      const orderBtn = document.getElementById('lightbox-order-btn');
+      orderBtn.onclick = () => {
+        addToCart({ id: item.id, name: item.name, price: item.price, image: item.image });
+        closeLightbox();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* -------------------- DELIVERY CART DRAWER LOGIC -------------------- */
+    function openCart() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 300);
+      document.body.style.overflow = '';
+    }
+
+    function addToCart(product) {
+      const existing = cart.find((i) => i.id === product.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+      showToast(`Added "${product.name}" to your Mor N Rich cart! 🍦`);
+
+      const badge = document.getElementById('cart-badge');
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 220);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((i) => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const badge = document.getElementById('cart-badge');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const feeEl = document.getElementById('cart-delivery-fee');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const freeText = document.getElementById('free-delivery-text');
+      const freePct = document.getElementById('free-delivery-pct');
+      const freeBar = document.getElementById('free-delivery-bar');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalCount;
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+      freeBar.style.width = `${pct}%`;
+      freePct.textContent = `${pct}%`;
+
+      if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+        freeText.textContent = '🎉 You unlocked FREE chilled delivery!';
+      } else {
+        const remaining = (FREE_DELIVERY_THRESHOLD - subtotal).toFixed(2);
+        freeText.textContent = `Add $${remaining} more for FREE delivery!`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-20 h-20 rounded-full bg-pastel flex items-center justify-center text-4xl">🍦</div>
+            <h4 class="font-display font-bold text-xl text-cocoa">Your cart is empty!</h4>
+            <p class="text-sm text-cocoa/65 max-w-xs">Browse Mor N Rich's cones, shakes, and sundaes to start your chilled delivery order.</p>
+            <button type="button" onclick="closeCart()" class="bg-pastel hover:bg-strawberry/25 text-berry font-display font-semibold text-sm px-6 py-2.5 rounded-full transition-colors">
+              Explore Menu
+            </button>
+          </div>
+        `;
+        subtotalEl.textContent = '$0.00';
+        feeEl.textContent = '$0.00';
+        totalEl.textContent = '$0.00';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : 3.5;
+      const total = subtotal + deliveryFee;
+
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      feeEl.textContent = deliveryFee === 0 ? 'FREE 🎉' : `$${deliveryFee.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="flex items-center gap-3.5 bg-blush/75 p-3.5 rounded-2xl border border-strawberry/15">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-pastel" onerror="this.style.display='none'" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display font-semibold text-sm text-cocoa truncate">${item.name}</h4>
+              <p class="text-sm font-extrabold text-berry mt-0.5">$${(item.price * item.qty).toFixed(2)}</p>
+              <button type="button" onclick="removeFromCart('${item.id}')" class="text-[11px] font-bold text-cocoa/50 hover:text-berry underline mt-1">Remove</button>
+            </div>
+            <div class="flex items-center gap-1.5 bg-white rounded-full px-2 py-1 shadow-sm border border-strawberry/20">
+              <button type="button" onclick="updateQty('${item.id}', -1)" aria-label="Decrease quantity" class="w-6 h-6 rounded-full hover:bg-pastel text-berry font-bold flex items-center justify-center">−</button>
+              <span class="text-xs font-extrabold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateQty('${item.id}', 1)" aria-label="Increase quantity" class="w-6 h-6 rounded-full hover:bg-pastel text-berry font-bold flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function placeMockOrder() {
+      if (cart.length === 0) return;
+      const container = document.getElementById('cart-items-container');
+      const orderNum = Math.floor(1000 + Math.random() * 9000);
+
+      cart = [];
+      renderCart();
+
+      container.innerHTML = `
+        <div class="h-full flex flex-col items-center justify-center text-center py-10 space-y-4">
+          <div class="w-24 h-24 rounded-full bg-pastel flex items-center justify-center text-5xl animate-bounce">🎉</div>
+          <span class="px-3.5 py-1 rounded-full bg-berry/10 text-berry font-display font-bold text-xs uppercase tracking-wider">Order #MNR-${orderNum} Confirmed</span>
+          <h4 class="font-display font-bold text-2xl text-berry">Mor N Rich Is On The Way!</h4>
+          <p class="text-sm text-cocoa/75 max-w-xs leading-relaxed">
+            Our parlor chefs are packing your scoops in an insulated chilled box. Estimated delivery: <strong>20–25 mins</strong>.
+          </p>
+          <button type="button" onclick="closeCart()" class="bg-berry text-white font-display font-semibold text-sm px-7 py-3 rounded-full shadow-md hover:bg-berry/90 transition-all">
+            Continue Exploring
+          </button>
+        </div>
+      `;
+      showToast(`Order #MNR-${orderNum} confirmed! Chilled delivery is on its way 🛵`);
+    }
+
+    /* -------------------- TOAST NOTIFICATIONS -------------------- */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-cocoa text-white text-sm font-semibold px-5 py-3.5 rounded-2xl shadow-xl border border-strawberry/30 flex items-center gap-2.5 max-w-sm transform translate-y-4 opacity-0 transition-all duration-300';
+      toast.innerHTML = `<span class="text-strawberry text-lg">●</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    /* -------------------- INITIALIZATION & EVENT LISTENERS -------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render initial sections
+      renderHeroSlide(0);
+      startHeroAutoplay();
+      renderMenuItems();
+      renderPortfolioSlider();
+      renderCart();
+
+      // Hero slider buttons
+      document.getElementById('hero-prev-btn').addEventListener('click', prevHeroSlide);
+      document.getElementById('hero-next-btn').addEventListener('click', nextHeroSlide);
+
+      // Pause Hero Autoplay on Hover
+      const heroStage = document.getElementById('hero-slider-stage');
+      const pauseBadge = document.getElementById('hero-pause-badge');
+      heroStage.addEventListener('mouseenter', () => {
+        heroPaused = true;
+        stopHeroAutoplay();
+        if (pauseBadge) pauseBadge.textContent = 'Paused on hover';
+      });
+      heroStage.addEventListener('mouseleave', () => {
+        heroPaused = false;
+        startHeroAutoplay();
+        if (pauseBadge) pauseBadge.textContent = 'Auto-play active';
+      });
+
+      // Touch swipe support for Hero Slider
+      let touchStartX = 0;
+      heroStage.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      heroStage.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          if (diff < 0) nextHeroSlide();
+          else prevHeroSlide();
+        }
+      }, { passive: true });
+
+      // Portfolio slider Prev / Next buttons
+      const portfolioTrack = document.getElementById('portfolio-slider-track');
+      document.getElementById('portfolio-prev-btn').addEventListener('click', () => {
+        portfolioTrack.scrollBy({ left: -340, behavior: 'smooth' });
+      });
+      document.getElementById('portfolio-next-btn').addEventListener('click', () => {
+        portfolioTrack.scrollBy({ left: 340, behavior: 'smooth' });
+      });
+
+      // Open cart button
+      document.getElementById('open-cart-btn').addEventListener('click', openCart);
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Contact form submit
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        showToast(`Thank you, ${name || 'friend'}! Mor N Rich received your inquiry 💖`);
+        e.target.reset();
+      });
+
+      // Newsletter submit
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        showToast('Welcome to the Mor N Rich Scoop Club! Check your inbox for a free topping 🍓');
+        e.target.reset();
+      });
+
+      // Keyboard navigation: Left/Right arrows for Hero Slider + Escape for Modals
+      document.addEventListener('keydown', (e) => {
+        const tag = document.activeElement?.tagName;
+        if (e.key === 'Escape') {
+          closeCart();
+          closeLightbox();
+        } else if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          if (e.key === 'ArrowRight') nextHeroSlide();
+          if (e.key === 'ArrowLeft') prevHeroSlide();
+        }
+      });
+
+      // Scroll-reveal animation observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
